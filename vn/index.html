@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AFVN Studio Console</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="theme-color" content="#1D2230" />
+  <link rel="icon" type="image/svg+xml" href="../assets/afvn-mark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../styles.css" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <header class="site-header">
+    <nav class="navbar container" aria-label="Console Navigation">
+      <a href="../" class="brand-lockup">
+        <img src="../assets/afvn-mark.svg" alt="" class="brand-svg-mark" width="36" height="36" />
+        <div class="brand-wordmark">
+          <span class="brand-title">AFVN</span>
+          <span class="brand-sub">CONSOLE</span>
+        </div>
+      </a>
+      <div class="console-header-actions">
+        <span class="mode-pill" id="connection-badge">Locked</span>
+        <a href="../" class="btn btn-ghost btn-sm">View Public Site</a>
+        <button type="button" class="btn btn-primary btn-sm" id="logout-btn" hidden>Sign Out</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container console-main">
+    <!-- Runtime Gate (No credentials or DB URLs stored in source) -->
+    <section class="gate-wrap" id="auth-gate">
+      <div class="gate-card">
+        <span class="section-kicker">STUDIO ADMIN // /VN</span>
+        <h1>Protected Studio Console</h1>
+        <p class="gate-note">
+          Zero passwords, database IDs, or API URLs are stored in this repository. Connect your
+          private authenticated API endpoint at runtime, or open Local Browser Preview to inspect
+          this browser's telemetry and run SEO audits.
+        </p>
+
+        <form id="api-connect-form" class="gate-form" novalidate>
+          <div class="form-field">
+            <label for="api-endpoint">Private API Endpoint (HTTPS)</label>
+            <input
+              type="url"
+              id="api-endpoint"
+              placeholder="https://your-private-worker.example.com"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <div class="form-field">
+            <label for="api-token">Session Passkey / Bearer Token</label>
+            <input
+              type="password"
+              id="api-token"
+              placeholder="Verified on your server (never saved in repo)"
+              autocomplete="off"
+              required
+            />
+          </div>
+          <p class="form-error" id="gate-error" role="alert" hidden></p>
+          <div class="gate-actions">
+            <button type="submit" class="btn btn-primary">Connect Private API</button>
+            <button type="button" class="btn btn-ghost" id="enter-local-btn">
+              Open Local Preview
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- Console Workspace -->
+    <section id="console-workspace" hidden>
+      <div class="console-tabs" role="tablist" aria-label="Console Sections">
+        <button class="filter-btn active" data-tab="insights" role="tab" aria-selected="true">
+          True Insights &amp; Clicks
+        </button>
+        <button class="filter-btn" data-tab="projects" role="tab" aria-selected="false">
+          Manage Projects
+        </button>
+        <button class="filter-btn" data-tab="seo" role="tab" aria-selected="false">
+          SEO Boost &amp; Audit
+        </button>
+        <button class="filter-btn" data-tab="security" role="tab" aria-selected="false">
+          Security &amp; Backend
+        </button>
+      </div>
+
+      <!-- Tab 1: Insights -->
+      <div class="tab-panel" id="tab-insights">
+        <div class="banner-info" id="insights-mode-banner"></div>
+
+        <div class="metrics-row">
+          <div class="metric-card">
+            <span>Recorded Visits</span>
+            <strong id="metric-visits">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Total Tracked Clicks</span>
+            <strong id="metric-clicks">0</strong>
+          </div>
+          <div class="metric-card">
+            <span>Top Traffic Source</span>
+            <strong id="metric-top-source">&mdash;</strong>
+          </div>
+          <div class="metric-card">
+            <span>Last Activity</span>
+            <strong id="metric-last-visit">&mdash;</strong>
+          </div>
+        </div>
+
+        <div class="console-grid">
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>Where Visitors Came From</h3>
+              <button type="button" class="copy-btn" id="reset-telemetry-btn">Clear Local</button>
+            </div>
+            <ul class="insight-list" id="referrer-list"></ul>
+          </div>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>Most Clicked Elements</h3>
+            </div>
+            <ul class="insight-list" id="clicks-list"></ul>
+          </div>
+        </div>
+
+        <div class="panel-box" style="margin-top: 22px;">
+          <h3>Campaign Link Builder (Track Exact Click Sources)</h3>
+          <p class="panel-desc">
+            Share tagged links on Instagram bio, WhatsApp status, or LinkedIn so every visitor source
+            is recorded accurately.
+          </p>
+          <div class="utm-builder">
+            <select id="utm-channel">
+              <option value="instagram">Instagram Bio / Story</option>
+              <option value="whatsapp">WhatsApp Status / Chat</option>
+              <option value="linkedin">LinkedIn Profile</option>
+              <option value="google_business">Google Profile</option>
+            </select>
+            <input type="text" id="utm-output" readonly aria-label="Tracked campaign URL" />
+            <button type="button" class="btn btn-primary btn-sm" id="copy-utm-btn">Copy Link</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Manage Projects -->
+      <div class="tab-panel" id="tab-projects" hidden>
+        <div class="console-grid">
+          <form class="panel-box" id="project-form">
+            <h3>Add Showcase Project</h3>
+            <p class="panel-desc">
+              Saves to your connected Private API (if configured) or this browser's preview storage.
+            </p>
+            <div class="form-field">
+              <label for="proj-title">Project Title</label>
+              <input type="text" id="proj-title" required placeholder="e.g. Noor Brand Identity" />
+            </div>
+            <div class="form-field">
+              <label for="proj-category">Category</label>
+              <select id="proj-category">
+                <option value="brand">Brand Identity</option>
+                <option value="web">Web Development</option>
+                <option value="ui">UI/UX Design</option>
+                <option value="poster">Poster Design</option>
+                <option value="illustration">Digital Illustration</option>
+              </select>
+            </div>
+            <div class="form-field">
+              <label for="proj-tools">Tools / Stack</label>
+              <input type="text" id="proj-tools" placeholder="e.g. Figma, Django, Illustrator" />
+            </div>
+            <div class="form-field">
+              <label for="proj-link">Public Live URL (Optional — Never Repo URLs)</label>
+              <input type="url" id="proj-link" placeholder="https://example.com" />
+            </div>
+            <div class="form-field">
+              <label for="proj-desc">Summary</label>
+              <textarea id="proj-desc" rows="3" required placeholder="Brief outcome and deliverables..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-sm">Save Project</button>
+          </form>
+
+          <div class="panel-box">
+            <div class="panel-head">
+              <h3>Saved Custom Projects</h3>
+              <button type="button" class="copy-btn" id="export-projects-btn">Export JSON</button>
+            </div>
+            <ul class="insight-list" id="projects-list"></ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: SEO Boost & Audit -->
+      <div class="tab-panel" id="tab-seo" hidden>
+        <div class="panel-box">
+          <div class="panel-head">
+            <div>
+              <h3>Live SEO Audit (Public Homepage)</h3>
+              <p class="panel-desc">Inspects meta tags, canonical link, Open Graph, schema, and image alts on <code>/</code>.</p>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="run-seo-audit-btn">Run Audit</button>
+          </div>
+          <ul class="insight-list" id="seo-audit-list"></ul>
+        </div>
+      </div>
+
+      <!-- Tab 4: Security & Backend -->
+      <div class="tab-panel" id="tab-security" hidden>
+        <div class="panel-box">
+          <h3>Security Hardening Checklist</h3>
+          <ul class="insight-list" id="security-checklist">
+            <li><span>No database IDs, sheet URLs, or Apps Script URLs in public JS/HTML</span><strong class="ok">Verified</strong></li>
+            <li><span>No hardcoded admin passwords in frontend source</span><strong class="ok">Verified</strong></li>
+            <li><span>Zero GitHub repository / directory links exposed on public site</span><strong class="ok">Verified</strong></li>
+            <li><span>/vn excluded from search indexing via robots.txt &amp; noindex meta</span><strong class="ok">Verified</strong></li>
+            <li><span>Global cross-visitor analytics &amp; DB writes require a private server proxy (e.g. Cloudflare Worker + D1/KV)</span><strong class="warn">Runtime API</strong></li>
+          </ul>
+          <p class="panel-desc" style="margin-top: 16px;">
+            To collect <strong>true cross-visitor traffic insights</strong> (from Google, Instagram, WhatsApp across all devices)
+            and protect your project database with real server-side authentication, deploy a private
+            Cloudflare Worker (free tier) with secret environment variables (`ADMIN_TOKEN`, D1 database) and connect its HTTPS URL on the login screen above.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+  <script src="admin.js"></script>
+</body>
+</html>

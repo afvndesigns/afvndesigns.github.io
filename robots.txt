@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /vn/
+
+Sitemap: https://afvndesigns.github.io/sitemap.xml
